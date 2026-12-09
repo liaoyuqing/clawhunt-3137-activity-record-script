@@ -37,7 +37,7 @@
 安装（只装 Python 依赖，LibreOffice 需自行安装）：
 
 ```powershell
-pip install python-docx pymupdf
+pip install -r requirements.txt
 ```
 
 脚本不含任何网络请求、数据库连接、缓存中间件或第三方云 SDK：验收与导出都是本地文件处理，无需账号与密钥。
