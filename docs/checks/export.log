@@ -1,5 +1,5 @@
-docx docs/exports/activity-demo.docx 57285
+docx docs/exports/activity-demo.docx 57270
 soffice try1 rc=0 convert docs/exports/activity-demo.docx as a Writer document -> .\activity-demo.pdf using filter : writer_pdf_Export
 Overwriting: .\activity-demo.pdf
-pdf docs/exports/activity-demo.pdf 1223545
+pdf docs/exports/activity-demo.pdf 1223591
 exit_code=0
