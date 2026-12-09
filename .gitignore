@@ -1,0 +1,9 @@
+docs/exports/_lo_profile/
+*.tmp
+__pycache__/
+*.pyc
+REQUIREMENT.md
+session-id.txt
+HANDOFF.md
+REVIEW.md
+BLOCKER.md
