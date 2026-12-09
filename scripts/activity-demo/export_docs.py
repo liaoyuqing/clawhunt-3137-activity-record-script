@@ -239,7 +239,8 @@ def main():
         print('缺少 LibreOffice：%s' % soffice)
         return 1
     # 独立用户配置目录，避免与已打开的 LibreOffice 实例抢锁导致 rc=1
-    profile = 'file:///' + os.path.join(OUT_DIR, '_lo_profile').replace('\\', '/')
+    import tempfile
+    profile = 'file:///' + os.path.join(tempfile.gettempdir(), 'lo-profile-activity-demo').replace('\\', '/')
     last = None
     for attempt in (1, 2):
         cmd = [soffice, '--headless', '-env:UserInstallation=' + profile,
