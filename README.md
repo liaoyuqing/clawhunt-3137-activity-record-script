@@ -62,7 +62,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-checks.ps1
 预期输出：
 
 - `verify_script.py`：先打印各段 `段 N 镜头 x 时长合计 y 秒` 与统计项，最后一行 `SCRIPT_CHECK_OK`，退出码 0。
-- `export_docs.py`：打印 `docx <路径> 57287`、`soffice try1 rc=0 ...`、`pdf <路径> 1218319`，退出码 0。
+- `export_docs.py`：打印 `docx <路径> 57440`、`soffice try1 rc=0 ...`、`pdf <路径> 1231298`，退出码 0。
 - `run-checks.ps1`：四段日志依次输出，最后一行 `全部检查通过 <时间>`，退出码 0；同时刷新 `docs/checks/` 下的 4 份日志。
 
 ## 逐条测试与预期输出
@@ -71,9 +71,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-checks.ps1
 | --- | --- | --- | --- |
 | T1 | `python verify_script.py` | 末行 `SCRIPT_CHECK_OK`，退出码 0；7 段时长 140/165/158/130/169/180/230 秒 | 通过，见 `docs/checks/verify.log` |
 | T2 | 反向用例（run-checks 自动执行：段 1 的 1-1 时长改 300、清空 1-2 画面、删掉 P-12 一行后跑校验） | 非 0 退出，指出时长超区间、画面为空、镜头数不等于五列非空数、报名者 11≠12、分布不是 8+4 | 通过，见 `docs/checks/verify-negative.log` |
-| T3 | `python export_docs.py` | 生成 `docs/exports/activity-demo.docx` 与 `activity-demo.pdf`，退出码 0 | 57287 字节 / 1218319 字节，见 `docs/checks/export.log` |
+| T3 | `python export_docs.py` | 生成 `docs/exports/activity-demo.docx` 与 `activity-demo.pdf`，退出码 0 | 57440 字节 / 1231298 字节，见 `docs/checks/export.log` |
 | T4（可选，本机复跑） | `powershell -File scripts/run-checks.ps1` | 四段检查全过，末行 `全部检查通过`，退出码 0 | 通过，见 `docs/checks/` 四份日志 |
-| T5 | 打开 `docs/exports/activity-demo.pdf` | 23 页，纵向正文 + 横向宽表，七段镜头表齐全 | 23 页，见 `docs/checks/counts.log` |
+| T5 | 打开 `docs/exports/activity-demo.pdf` | 24 页，纵向正文 + 横向宽表，七段镜头表齐全 | 24 页，见 `docs/checks/counts.log` |
 
 ## 判据说明
 
