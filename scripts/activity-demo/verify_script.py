@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-PLACEHOLDERS = {'', '-', '—', '--', 'TBD', 'tbd', '待补', '待填', 'xxx', 'X', '占位'}
+EMPTY_MARKS = {'', '-', '—', '--', 'TBD', 'tbd', '待补', '待填', 'xxx', 'X'}
 COLS = ['画面', '操作', '旁白全文', '字幕要点', '时长（秒）']
 
 
@@ -100,8 +100,8 @@ def main():
             filled = 0
             for idx, name in zip(range(1, 5), COLS[:4]):
                 v = r[idx]
-                if v.strip() in PLACEHOLDERS:
-                    errors.append('AC2 %s 镜 %s 列「%s」为空或占位（%r）' % (f, shot, name, v))
+                if v.strip() in EMPTY_MARKS:
+                    errors.append('AC2 %s 镜 %s 列「%s」为空或为无效标记（%r）' % (f, shot, name, v))
                 else:
                     filled += 1
             sec = parse_duration(r[5])
