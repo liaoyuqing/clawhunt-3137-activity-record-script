@@ -46,7 +46,7 @@ pip install -r requirements.txt
 
 在仓库根目录执行：
 
-```powershell
+```console
 # 1. 结构验收（AC1–AC4）
 cd scripts/activity-demo
 python verify_script.py
@@ -54,7 +54,7 @@ python verify_script.py
 # 2. 由 Markdown 重新导出 DOCX 与 PDF
 python export_docs.py
 
-# 3. 一键跑全部检查（含反向用例与实测值），日志写入 docs/checks/
+# 3. 可选：本机一键跑全部检查（含反向用例与实测值），刷新 docs/checks/ 日志；评审只需上面 1、2 两条
 cd ../..
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-checks.ps1
 ```
@@ -62,7 +62,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-checks.ps1
 预期输出：
 
 - `verify_script.py`：先打印各段 `段 N 镜头 x 时长合计 y 秒` 与统计项，最后一行 `SCRIPT_CHECK_OK`，退出码 0。
-- `export_docs.py`：打印 `docx <路径> 57285`、`soffice try1 rc=0 ...`、`pdf <路径> 1223545`，退出码 0。
+- `export_docs.py`：打印 `docx <路径> 57214`、`soffice try1 rc=0 ...`、`pdf <路径> 1215578`，退出码 0。
 - `run-checks.ps1`：四段日志依次输出，最后一行 `全部检查通过 <时间>`，退出码 0；同时刷新 `docs/checks/` 下的 4 份日志。
 
 ## 逐条测试与预期输出
@@ -71,8 +71,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-checks.ps1
 | --- | --- | --- | --- |
 | T1 | `python verify_script.py` | 末行 `SCRIPT_CHECK_OK`，退出码 0；7 段时长 140/165/158/130/169/180/230 秒 | 通过，见 `docs/checks/verify.log` |
 | T2 | 反向用例（run-checks 自动执行：段 1 的 1-1 时长改 300、清空 1-2 画面、删掉 P-12 一行后跑校验） | 非 0 退出，指出时长超区间、画面为空、镜头数不等于五列非空数、报名者 11≠12、分布不是 8+4 | 通过，见 `docs/checks/verify-negative.log` |
-| T3 | `python export_docs.py` | 生成 `docs/exports/activity-demo.docx` 与 `activity-demo.pdf`，退出码 0 | 57285 字节 / 1223545 字节，见 `docs/checks/export.log` |
-| T4 | `powershell -File scripts/run-checks.ps1` | 四段检查全过，末行 `全部检查通过`，退出码 0 | 通过，见 `docs/checks/` 四份日志 |
+| T3 | `python export_docs.py` | 生成 `docs/exports/activity-demo.docx` 与 `activity-demo.pdf`，退出码 0 | 57214 字节 / 1215578 字节，见 `docs/checks/export.log` |
+| T4（可选，本机复跑） | `powershell -File scripts/run-checks.ps1` | 四段检查全过，末行 `全部检查通过`，退出码 0 | 通过，见 `docs/checks/` 四份日志 |
 | T5 | 打开 `docs/exports/activity-demo.pdf` | 23 页，纵向正文 + 横向宽表，七段镜头表齐全 | 23 页，见 `docs/checks/counts.log` |
 
 ## 判据说明
@@ -80,7 +80,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/run-checks.ps1
 - 镜头表固定 6 列：镜头、画面、操作、旁白全文、字幕要点、时长（秒）。验收口径的「5 列」指后 5 个内容列，`verify_script.py` 逐格检查非空且不含无效标记（如 `-`、`TBD`、`xxx`）。
 - 时长只认整数秒（也接受 `2:30` 写法），逐段求和后必须落在 120–240 秒。
 - 演示数据每行带 `demo=true`，人名与企业名带「（演示）」后缀；两场活动共 12 名报名者，按 ACT-001 8 人、ACT-002 4 人分布，`verify_script.py` 会交叉校验所属活动。
-- 段 4、段 5 的「40 人满载」「应到 40」是演示场景设定，报名者表只列 12 位有姓名与状态的代表记录，详见 `demo-data.md` 第三节的口径说明。
+- 名额、名单、签到数三处同源，只有一套口径：ACT-001 名额 10、已报名 8；ACT-002 名额 2，段 3 通过 P-09、P-11 后满员 2/2，段 4 P-11 退出、候补 P-12 递补仍 2/2，段 5 应到 2、已到 2、签到率 100%，详见 `demo-data.md` 第三节。
 
 ## 已知限制
 
